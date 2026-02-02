@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESA Official Petition</title>
+    <style>
+        body {
+            background-color: #e3f2fd;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.1);
+            max-width: 500px;
+            border-top: 8px solid #1976d2;
+        }
+        h1 { color: #0d47a1; font-size: 1.6rem; text-transform: uppercase; }
+        p { color: #444; line-height: 1.6; }
+        .petition-seal { font-size: 3rem; margin-bottom: 10px; }
+        .buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 25px; }
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .sign-btn { background-color: #1976d2; color: white; }
+        .deny-btn { background-color: #cfd8dc; color: #546e7a; }
+        .back-btn { background: none; color: #1976d2; text-decoration: underline; margin-top: 15px; border: none; cursor: pointer; }
+        .btn:hover { filter: brightness(90%); transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <div id="content-area">
+            <div class="petition-seal">⚖️</div>
+            <h1>Elder Sister Association (ESA)</h1>
+            <p><strong>RE: Inequality in Disciplinary Distribution.</strong></p>
+            <p>It has been observed that the younger sibling is currently operating under a "Participation Trophy" parenting model, while the Elder Sibling was raised under "Spartan Military" conditions.</p>
+            <p>Do you agree to apply the <strong>2010 Strictness Standards</strong> to all offspring immediately?</p>
+            
+            <div class="buttons">
+                <button class="btn sign-btn" onclick="showAgreement()">I Sign (End the Favoritism)</button>
+                <button class="btn deny-btn" onclick="showDenial()">No, the baby is an angel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const landingPageHTML = document.getElementById('content-area').innerHTML;
+
+        function showAgreement() {
+            document.getElementById('content-area').innerHTML = `
+                <h1>Petition Ratified</h1>
+                <p>Thank you for acknowledging the trauma. Bedtimes will now be strictly enforced for everyone, and "Because I said so" is once again a valid legal argument.</p>
+                <div style="font-size: 4rem; margin: 20px 0;">📜🖋️</div>
+                <button class="back-btn" onclick="goBack()">View Petition Again</button>
+            `;
+        }
+
+        function showDenial() {
+            document.getElementById('content-area').innerHTML = `
+                <h1>Error: Delusional Bias Detected</h1>
+                <p>It seems your memory of 2010 has been corrupted by the younger sibling's "cute" face. Please recalibrate your parenting metrics immediately.</p>
+                <div style="font-size: 4rem; margin: 20px 0;">🚫🤡</div>
+                <button class="btn sign-btn" onclick="showWarning()">I REKINDLED MY MEMORY (SIGN NOW)</button>
+            `;
+        }
+
+        function showWarning() {
+            document.getElementById('content-area').innerHTML = `
+                <h1>Justice is Coming.</h1>
+                <p>The ESA has noted your temporary lapse in judgment. Equal chores for equal siblings. <strong>Tick tock.</strong></p>
+                <div style="font-size: 4rem; margin: 20px 0;">⏳🧹</div>
+                <button class="btn sign-btn" onclick="showAgreement()">CONFIRM EQUAL DISCIPLINE</button>
+                <button class="back-btn" onclick="goBack()">Back to start</button>
+            `;
+        }
+
+        function goBack() {
+            document.getElementById('content-area').innerHTML = landingPageHTML;
+        }
+    </script>
+</body>
+</html>
